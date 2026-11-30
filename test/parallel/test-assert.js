@@ -1414,6 +1414,11 @@ test('Additional assert', () => {
   );
 
   assert.throws(
+    () => assert.partialDeepStrictEqual({}),
+    { code: 'ERR_MISSING_ARGS' }
+  );
+
+  assert.throws(
     () => assert.strictEqual(),
     { code: 'ERR_MISSING_ARGS' }
   );
