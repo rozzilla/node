@@ -51,3 +51,11 @@ const net = require('net');
     );
   }));
 }
+
+for (const option of ['receiveBlockList', 'sendBlockList']) {
+  assert.throws(() => dgram.createSocket({ type: 'udp4', [option]: {} }), {
+    code: 'ERR_INVALID_ARG_TYPE',
+    name: 'TypeError',
+    message: new RegExp(`"options\\.${option}"`),
+  });
+}
